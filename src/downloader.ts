@@ -1,3 +1,4 @@
+import { SELECTORS } from "./constants";
 import {
   getFbMobileProfileNodes,
   getPlatformConfig,
@@ -202,8 +203,23 @@ function findImage(): HTMLImageElement | null {
   return images.find((img) => img.height > 400) || null;
 }
 
-export function generateFileName(): string {
+function getTimestamp(): string {
+  const isFb = isFacebookPage();
   const timestamp = new Date().toISOString().split("T")[0];
+
+  if (isFb) return timestamp;
+
+  const timeElement: HTMLTimeElement | null = document.querySelector(
+    SELECTORS.instagram.date,
+  );
+
+  if (!timeElement) return timestamp;
+
+  return timeElement.dateTime.split("T")[0];
+}
+
+export function generateFileName(): string {
+  const timestamp = getTimestamp();
   const config = getPlatformConfig();
   const isFb = isFacebookPage();
   const detectedVideo = getState().detectedVideo;
