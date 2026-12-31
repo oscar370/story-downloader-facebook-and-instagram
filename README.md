@@ -19,7 +19,7 @@ A user script to download **stories (videos & images)** from Facebook and Instag
 
 ### Requirements
 
-- Node.js & pnpm
+- Node.js & bun
 
 ### Steps
 
@@ -32,13 +32,13 @@ git clone https://github.com/oscar370/story-downloader-facebook-and-instagram.gi
 Install dependencies
 
 ```bash
-pnpm i
+bun i
 ```
 
 Start the script in development mode
 
 ```bash
-pnpm dev
+bun dev
 ```
 
 The script will be created inside `dist`, copy it to Tampermonkey.
