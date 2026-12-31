@@ -8,5 +8,6 @@ export const SELECTORS = {
   instagram: {
     topBar: "div.x1xmf6yo",
     userName: ".x1i10hfl",
+    date: "time.x197sbye",
   },
 } as const;
