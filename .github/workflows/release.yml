@@ -1,4 +1,4 @@
-name: Build & Release Userscript
+name: Release
 
 on:
   push:
@@ -11,33 +11,25 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v6
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: latest
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
 
-      - name: Build userscript
-        run: pnpm build
+      - name: Build
+        run: bun run build
 
-      - name: Read changelog
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          awk '/^## /{i++}i==1{print}' CHANGELOG.md > release_notes.txt
-
-      - name: Create GitHub release
-        uses: softprops/action-gh-release@v2
-        with:
-          body_path: release_notes.txt
-          files: dist/script.user.js
+          gh release create "$GITHUB_REF_NAME" dist/script.user.js \
+            --draft \
+            --verify-tag \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes
