@@ -2,39 +2,36 @@ name: Build userscript (test only)
 
 on:
   workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v6
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: latest
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
 
-      - name: Build userscript
-        run: pnpm build
+      - name: Type check
+        run: bunx tsc --noEmit
 
-      - name: Verify output file exists
-        run: |
-          test -f dist/script.user.js
-          echo "dist/script.user.js exists"
+      - name: Build
+        run: bun run build
 
       - name: Verify userscript header
         run: |
+          VERSION="$(jq -r .version package.json)"
           head -n 15 dist/script.user.js
-          grep -q "// ==UserScript==" dist/script.user.js
-          grep -q "// ==/UserScript==" dist/script.user.js
-          echo "Userscript header found"
+          grep -qxF "// ==UserScript==" dist/script.user.js
+          grep -qxF "// ==/UserScript==" dist/script.user.js
+          grep -qE "^// @version +${VERSION//./\\.}$" dist/script.user.js
+          echo "Userscript header OK (version $VERSION)"
