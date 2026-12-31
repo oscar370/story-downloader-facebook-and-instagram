@@ -1,6 +1,6 @@
 {
   "name": "story-downloader",
-  "version": "2.2.2",
+  "version": "2.3.0",
   "main": "story-downloader-user.js",
   "scripts": {
     "build": "NODE_ENV=production node esbuild.config.js",
