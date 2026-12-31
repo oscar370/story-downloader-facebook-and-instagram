@@ -1,10 +1,12 @@
 {
   "name": "story-downloader",
-  "version": "1.0.0",
+  "version": "2.2.2",
   "main": "story-downloader-user.js",
   "scripts": {
     "build": "NODE_ENV=production node esbuild.config.js",
-    "dev": "NODE_ENV=development node esbuild.config.js --watch"
+    "dev": "NODE_ENV=development node esbuild.config.js --watch",
+    "preversion": "git fetch --tags && bun run build",
+    "postversion": "git push --follow-tags"
   },
   "repository": {
     "type": "git",
